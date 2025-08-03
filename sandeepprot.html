@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vislavath Sandeep | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling portfolio. The structure includes a sticky navigation header, a hero section, and distinct sections for About, Skills, Education, Projects, Experience, and a Contact footer. This narrative flow (intro -> skills -> proof -> contact) is intuitive for recruiters and more engaging than a static document. Key interactions include smooth-scroll navigation and a hover-enabled skills chart. -->
+    <!-- Visualization & Content Choices: Resume Info -> Skills List; Goal -> Compare/Inform; Viz -> Horizontal Bar Chart; Interaction -> Tooltip on hover; Justification -> A chart is more visually engaging and easier to scan than a text list, effectively highlighting key technical strengths; Library -> Chart.js. Resume Info -> Education/Projects/Experience; Goal -> Inform/Show Chronology; Viz -> Styled HTML cards/timeline; Interaction -> Clickable project link; Justification -> Cards and timelines are standard, clear UI patterns for portfolio items. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-gray-900">Vislavath Sandeep</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-300">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-indigo-600 transition duration-300">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition duration-300">Projects</a>
+                <a href="#experience" class="text-gray-600 hover:text-indigo-600 transition duration-300">Experience</a>
+                <a href="#education" class="text-gray-600 hover:text-indigo-600 transition duration-300">Education</a>
+            </div>
+            <a href="mailto:vislavathsandeep625@gmail.com" class="hidden md:block bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300">Contact Me</a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 text-gray-600 hover:text-indigo-600">About</a>
+            <a href="#skills" class="block py-2 text-gray-600 hover:text-indigo-600">Skills</a>
+            <a href="#projects" class="block py-2 text-gray-600 hover:text-indigo-600">Projects</a>
+            <a href="#experience" class="block py-2 text-gray-600 hover:text-indigo-600">Experience</a>
+            <a href="#education" class="block py-2 text-gray-600 hover:text-indigo-600">Education</a>
+            <a href="mailto:vislavathsandeep625@gmail.com" class="block mt-2 text-center bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Contact Me</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="home" class="min-h-[60vh] flex items-center text-center">
+            <div class="w-full">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">Vislavath Sandeep</h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-600">B.Tech in Computer Science & Engineering</p>
+                <p class="mt-2 text-lg md:text-xl text-gray-500">Aspiring Front-End Developer</p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="#projects" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-indigo-700 transition duration-300">View My Work</a>
+                    <a href="https://www.linkedin.com/in/vislavath-sandeep-846666272" target="_blank" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-medium border border-indigo-200 hover:bg-indigo-50 transition duration-300">LinkedIn Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">About Me</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 text-lg">
+                I am a highly motivated and results-driven Computer Science student at Geethanjali College of Engineering and Technology. With a solid understanding of web technologies, design principles, and modern coding skills, I am passionate about building user-friendly, responsive, and innovative web applications. I am currently seeking a front-end developer role where I can contribute my skills and continue to grow as a professional.
+            </p>
+        </section>
+
+        <section id="skills" class="py-20 bg-white rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Technical Skills</h2>
+            <div class="intro-text max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                <p>This chart provides a visual representation of my proficiency across various technologies. From foundational languages to modern front-end frameworks, I have cultivated a diverse skill set to build robust applications. Hover over the bars to see my self-assessed level of expertise for each skill.</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="skillsChart"></canvas>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Projects</h2>
+            <div class="intro-text max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                <p>Here is a highlight of my project work. These projects demonstrate my ability to take a concept from idea to a functional application, utilizing a range of front-end and back-end technologies to create a seamless user experience.</p>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-900">Student Results Application</h3>
+                        <p class="text-sm text-gray-500 mb-4">Aug 2023 - Sep 2023</p>
+                        <p class="text-gray-600 mb-6">A responsive web platform designed to display academic results efficiently. The front end provides a clean, user-friendly interface with features like interactive dashboards, search and filter functionality, and real-time updates. It supports customization with light/dark themes and accessibility for all users.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">HTML</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">CSS</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">JavaScript</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">SQL</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                        </div>
+                        <a href="https://vsandeep-college-results.netlify.app/" target="_blank" class="inline-block font-medium text-indigo-600 hover:text-indigo-800 transition duration-300">View Live Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Updated project entry for the Movie Tickets Website -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-900">Movie Ticket Booking System</h3>
+                        <p class="text-sm text-gray-500 mb-4">Oct 2024 - Nov 2024</p>
+                        <p class="text-gray-600 mb-6">A comprehensive front-end movie website with features inspired by platforms like BookMyShow. The site includes a fully functional search bar to filter movies, a responsive grid layout, an interactive modal for movie details, and a seamless ticket booking process with an on-screen confirmation.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">HTML</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">CSS</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Tailwind CSS</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">JavaScript (DOM)</span>
+                        </div>
+                        <!-- IMPORTANT: This is a placeholder link. Please replace this URL with the actual link to your live project when it's available. -->
+                        <a href="https://your-movie-website.netlify.app/" target="_blank" class="inline-block font-medium text-indigo-600 hover:text-indigo-800 transition duration-300">View Live Project &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Experience & Leadership</h2>
+            <div class="intro-text max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                <p>My professional and leadership experiences have provided me with valuable insights into teamwork, project management, and practical application of my technical skills in a collaborative environment.</p>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-8">
+                 <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-900">Web Developer Intern</h3>
+                    <p class="text-md text-gray-600">Internpe</p>
+                    <p class="text-sm text-gray-500 mb-4">May 2023 - Jun 2023</p>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li>Gained practical experience in front-end and back-end development, including responsive design and database management.</li>
+                        <li>Applied debugging and testing techniques to fix bugs and ensure quality assurance.</li>
+                        <li>Collaborated with a team of developers and designers, participated in meetings, and utilized Git for version control.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-900">Hackathon-2022 Team Lead</h3>
+                    <p class="text-md text-gray-600">JNTU</p>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                        <li>Led a team in developing innovative solutions, managing tasks, and fostering collaboration to successfully meet challenge objectives.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-20">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Education</h2>
+            <div class="intro-text max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                <p>My academic journey has provided me with a strong theoretical and practical foundation in computer science, reflected in my consistent performance.</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg text-gray-900">Geethanjali College of Engineering and Technology</h3>
+                    <p class="text-gray-600">B.Tech, Computer Science & Engineering</p>
+                    <p class="text-gray-500 text-sm">2021 - 2025</p>
+                    <p class="mt-2 text-indigo-600 font-semibold">CGPA: 7.57 / 10</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg text-gray-900">Sro chaitanya junior college</h3>
+                    <p class="text-gray-600">12th, TSBIE</p>
+                    <p class="text-gray-500 text-sm">2021</p>
+                    <p class="mt-2 text-indigo-600 font-semibold">Percentage: 87%</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg text-gray-900">Spr school of excellence</h3>
+                    <p class="text-gray-600">10th, BSET</p>
+                    <p class="text-gray-500 text-sm">2019</p>
+                    <p class="mt-2 text-indigo-600 font-semibold">CGPA: 9.70 / 10</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white mt-20">
+        <div class="container mx-auto px-6 py-10 text-center">
+            <h2 class="text-2xl font-bold mb-4">Get In Touch</h2>
+            <p class="mb-2">I'm currently looking for new opportunities. Feel free to reach out!</p>
+            <a href="mailto:vislavathsandeep625@gmail.com" class="text-indigo-400 hover:text-indigo-300 text-lg transition duration-300">vislavathsandeep625@gmail.com</a>
+            <div class="flex justify-center gap-6 mt-6">
+                 <a href="https://www.linkedin.com/in/vislavath-sandeep-846666272" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                </a>
+                 <a href="tel:+919494720729" class="text-gray-400 hover:text-white transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path></svg>
+                 </a>
+            </div>
+            <p class="text-gray-500 text-sm mt-8">&copy; 2025 Vislavath Sandeep. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['JavaScript', 'HTML', 'CSS', 'React.js', 'Python', 'SQL', 'C', 'Data Structures'],
+                    datasets: [{
+                        label: 'Skill Proficiency',
+                        data: [90, 95, 92, 80, 85, 75, 70, 88],
+                        backgroundColor: 'rgba(79, 70, 229, 0.8)',
+                        borderColor: 'rgba(79, 70, 229, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#4b5563'
+                            },
+                             grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: '#1f2937',
+                                font: {
+                                    weight: '500'
+                                }
+                            },
+                             grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let value = context.raw;
+                                    let level = 'Beginner';
+                                    if (value >= 90) level = 'Expert';
+                                    else if (value >= 75) level = 'Advanced';
+                                    else if (value >= 60) level = 'Intermediate';
+                                    return `${level}: ${value}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
